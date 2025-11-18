@@ -1,0 +1,161 @@
+<html>
+<head>
+  <title>Book Selection Web App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+
+    }
+
+    h1 {
+      margin: 20px;
+      color: #333;
+    }
+
+
+    .book-grid {
+      display: grid;
+      width: 80%;
+      max-width: 800px;
+    }
+
+    .book {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .book:hover {
+      transform: scale(1.05);
+    }
+
+    .book img {
+      width: 100%;
+      border-radius: 10px;
+ 
+    }
+
+    /* Details Section */
+    .details {
+      margin-top: 30px;
+      width: 80%;
+      max-width: 700px;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      display: none;
+    }
+
+
+
+    .details h2 {
+      margin: 0;
+      color: #2c3e50;
+    }
+
+    .details p {
+      color: #555;
+     
+    }
+
+    .rating {
+      color: #f39c12;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Book Selection</h1>
+
+  <div class="book-grid" id="bookGrid">
+    <!-- Books dynamically inserted here -->
+  </div>
+
+  <div class="details" id="bookDetails">
+    <h2 id="title"></h2>
+    <h4 id="author"></h4>
+    <p id="description"></p>
+    <p class="rating" id="rating"></p>
+  </div>
+
+  <script>
+    // Example book data
+    const books = [
+      {
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        description: "A tragic story of love and loss set in the Jazz Age.",
+        rating: "⭐️⭐️⭐️⭐️⭐️",
+        image: "https://covers.openlibrary.org/b/id/7222246-L.jpg"
+      },
+      {
+        title: "1984",
+        author: "George Orwell",
+        description: "A dystopian novel about a totalitarian regime and constant surveillance.",
+        rating: "⭐️⭐️⭐️⭐️⭐️",
+        image: "https://covers.openlibrary.org/b/id/153541-L.jpg"
+      },
+      {
+        title: "To Kill a Mockingbird",
+        author: "Harper Lee",
+        description: "A story of racial injustice and moral growth in the American South.",
+        rating: "⭐️⭐️⭐️⭐️⭐️",
+        image: "https://covers.openlibrary.org/b/id/8225261-L.jpg"
+      },
+      {
+        title: "Moby Dick",
+        author: "Herman Melville",
+        description: "A thrilling tale of obsession and revenge against a white whale.",
+        rating: "⭐️⭐️⭐️⭐️",
+        image: "https://covers.openlibrary.org/b/id/5551231-L.jpg"
+      },
+      {
+        title: "Pride and Prejudice",
+        author: "Jane Austen",
+        description: "A romantic novel exploring manners, marriage, and morality.",
+        rating: "⭐️⭐️⭐️⭐️⭐️",
+        image: "https://covers.openlibrary.org/b/id/8091016-L.jpg"
+      },
+      {
+        title: "The Hobbit",
+        author: "J.R.R. Tolkien",
+        description: "A fantasy adventure following Bilbo Baggins on his quest for treasure.",
+        rating: "⭐️⭐️⭐️⭐️⭐️",
+        image: "https://covers.openlibrary.org/b/id/6979861-L.jpg"
+      }
+    ];
+
+    const bookGrid = document.getElementById("bookGrid");
+    const details = document.getElementById("bookDetails");
+    const titleEl = document.getElementById("title");
+    const authorEl = document.getElementById("author");
+    const descriptionEl = document.getElementById("description");
+    const ratingEl = document.getElementById("rating");
+
+
+    books.forEach((book, index) => {
+      const div = document.createElement("div");
+      div.classList.add("book");
+      div.innerHTML = `<img src="${book.image}" alt="${book.title}">`;
+      div.addEventListener("click", () => showDetails(book));
+      bookGrid.appendChild(div);
+    });
+
+    
+    function showDetails(book) {
+      titleEl.textContent = book.title;
+      authorEl.textContent = "by " + book.author;
+      descriptionEl.textContent = book.description;
+      ratingEl.textContent = "Rating: " + book.rating;
+      details.style.display = "block";
+
+    }
+  </script>
+
+</body>
+</html>
+
